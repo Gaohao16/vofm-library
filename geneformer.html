@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Geneformer · 迁移学习使网络生物学预测成为可能 · 共读文库</title>
+<script>
+try {if (localStorage.getItem('organoid_theme') === 'dark') document.documentElement.dataset.theme='dark'} catch {}
+</script>
+<style>
+:root{--bg:#fbfaf6;--surface:#fffefa;--ink:#25241f;--soft:#5c5951;--line:#e5e0d6;--paper:#efe8dc;--accent:#a5492b;--terra:#c66542;--green:#17635e;--blue:#2559a7;--sky:#b9cfef;--note:#f1f6fe;--serif:Georgia,'Noto Serif CJK SC','Source Han Serif SC','Songti SC','STZhongsong','STSong','SimSun',serif;--sans:Inter,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}
+[data-theme=dark]{--bg:#171513;--surface:#201d1a;--ink:#ede8e0;--soft:#bdb5aa;--line:#3b342e;--paper:#2c2621;--accent:#ed9877;--terra:#de8263;--green:#93d9c8;--blue:#a3c8ff;--sky:#476083;--note:#1b2839}
+*{box-sizing:border-box}
+body{margin:0;min-width:980px;background:var(--bg);color:var(--ink);font:clamp(16px,1.2vw,18px)/1.9 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+a:hover{text-decoration-color:currentColor}
+button,summary{font:inherit;color:inherit;cursor:pointer}
+button{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:5px 13px}
+button:hover{border-color:var(--terra)}
+:focus-visible{outline:2px solid var(--terra);outline-offset:4px}
+p,figure,h1,h2,h3{margin:0}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.46;text-wrap:balance}
+h1{font-size:clamp(25px,2.1vw,35px);text-align:center}
+h2{font-size:clamp(22px,1.6vw,25px);margin-bottom:16px}
+header,main,footer{width:min(calc(100% - 98px),1480px);margin:auto}
+.head,.bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:18px 0 12px;gap:24px}
+.head{grid-template-columns:121px 1fr 121px;padding-top:26px}
+.brand{display:flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none;font-size:15px}
+.mark{color:var(--terra)}
+.brand:hover{color:var(--accent)}
+#mode{justify-self:end;font-size:14px;min-width:74px}
+.english{text-align:center;font:19px/1.55 Georgia,serif;color:var(--soft);text-wrap:balance;padding:2px 5% 18px}
+.facts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 28px;border-block:1px solid var(--line);padding:12px 0;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+section{padding:26px 0 28px}section+section{border-top:1px solid var(--line)}
+section p+p{margin-top:11px}
+.aside{display:grid;grid-template-columns:minmax(0,1fr) clamp(209px,18vw,260px);gap:clamp(32px,3.6vw,62px);align-items:start}
+.note{position:relative;color:var(--blue);border:1px solid var(--sky);border-radius:6px;margin-top:3px;font-size:15px;line-height:1.72}
+.note::before{content:"";position:absolute;background:var(--sky);top:17px;right:calc(100% + 7px);width:clamp(17px,2.2vw,39px);height:1px}
+.note[open],.note:hover{background:var(--note)}
+.note p{padding:4px 13px 12px;color:var(--ink)}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 11px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:7px;height:7px;flex:none;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg);margin-right:2px}
+[open]>summary:after{transform:translateY(2px) rotate(225deg)}
+.method{border-top:2px solid var(--terra)}
+#overview{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);align-items:center;gap:clamp(55px,5.4vw,98px);margin-top:23px;scroll-margin-top:14px}
+#overview figure{min-width:0}
+#overview .preview{display:grid;align-items:center}
+#overview .preview figure{grid-area:1/1;visibility:hidden}
+#overview .preview figure.active{visibility:visible}
+#overview figure>a{display:block;text-decoration:none}
+img{display:block;width:100%;object-fit:contain;max-height:clamp(454px,37vw,605px);background:white}
+.credit,figcaption{font-size:13px;color:var(--soft);line-height:1.65;margin-top:12px;text-align:center}
+.step{display:block;position:relative;color:inherit;text-decoration:none;padding:18px 4px 19px 0}
+.step+.step{border-top:1px solid var(--line)}
+.step h3{font-weight:600;font-size:1.08em;line-height:1.6;margin-bottom:7px}
+.step h3 span,.bar h2 span{color:var(--accent);font-weight:600;margin-right:.9em;white-space:nowrap}
+.step:before,.left:after,.right:before{content:"";width:clamp(24px,3.4vw,72px);height:1px;background:var(--accent);position:absolute;top:calc(18px + .88em);right:calc(100% + 13px)}
+.step:after,.left:before,.right:after{content:"";position:absolute;width:8px;height:8px;right:calc(100% + 13px);top:calc(14px + .88em);border-right:1.5px solid var(--accent);border-top:1.5px solid var(--accent);transform:rotate(45deg)}
+.step:hover h3{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+.step:not(.selected):before,.step:not(.selected):after{display:none}
+.step h3:after{content:"›";margin-left:.6em;color:var(--terra);font-weight:400}
+table{width:100%;border:1px solid var(--line);border-radius:9px;border-spacing:0;overflow:hidden;background:var(--surface);font-size:.92em;margin-top:19px;text-align:left}
+th{font-weight:600;background:var(--paper);color:var(--soft)}
+td,th{padding:10px 14px;line-height:1.75}td{border-top:1px solid var(--line)}td:first-child{color:var(--green);font-weight:600;white-space:nowrap}
+.abstract{border-block:1px solid var(--line);padding:12px 0 16px}
+.abstract summary{width:fit-content;padding-left:0;color:var(--accent);font-weight:600}
+.abstract p{margin:10px 0}
+.byline{font-size:14px;color:var(--soft);line-height:1.85}
+footer{padding:20px 0 40px;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+footer a,nav a,.bar>a{text-decoration:none}
+footer a:hover,nav a:hover,.bar>a:hover{text-decoration:underline}
+.sheet{display:none;margin:auto;width:min(calc(100% - 68px),1760px)}
+body:has(.sheet:target)>:is(header,main,footer){display:none}
+.sheet:target{display:block}
+.bar{grid-template-columns:180px 1fr 180px;border-bottom:1px solid var(--line);font-size:15px}
+.bar h2{text-align:center;font-size:22px;margin:0}.bar nav{display:flex;gap:16px;justify-content:end}
+.map{display:grid;grid-template-columns:1fr minmax(0,2.56fr) 1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:36px clamp(37px,3.6vw,70px);align-items:center;padding:18px 0;font-size:clamp(15px,1.12vw,18px);line-height:1.82}
+.map p{position:relative;text-wrap:pretty}
+.top,.bottom{grid-column:2}.top{grid-row:1}.bottom{grid-row:3}
+.map figure{grid-column:2;grid-row:2;min-width:0}
+.left{grid-column:1;grid-row:2}.right{grid-column:3;grid-row:2}
+.left:after,.left:before,.right:after,.right:before{top:50%;width:calc(clamp(37px,3.6vw,70px) - 14px);right:auto;left:calc(100% + 5px)}
+.right:before,.right:after{left:auto;right:calc(100% + 6px)}
+.left:before,.right:after{width:8px;top:calc(50% - 4px)}
+.left:before{transform:rotate(225deg)}
+.top:after,.bottom:before{content:"";position:absolute;left:50%;height:24px;width:1px;background:var(--accent);bottom:-31px}
+.bottom:before{top:-31px}
+.top:before,.bottom:after{content:"";position:absolute;left:calc(50% - 4px);bottom:-15px;border-top:1.5px solid var(--accent);border-left:1.5px solid var(--accent);width:8px;height:8px;transform:rotate(45deg)}
+.bottom:after{bottom:auto;top:-15px;transform:rotate(225deg)}
+.map img{max-height:clamp(410px,calc(100vh - 357px),830px)}
+.zoom{display:block;border:none;padding:0;cursor:zoom-in;width:100%;background:transparent}
+.sheet .credit{padding:14px 0 24px;border-top:1px solid var(--line);margin:0}
+.flow{padding:20px 8%;background:var(--surface);border:1px solid var(--line);text-align:center}
+.flow div{padding:14px 5px;position:relative;line-height:1.7}
+.flow div+div{margin-top:26px}
+.flow div+div:before{content:"↓";display:block;font:24px Georgia;color:var(--terra);position:absolute;top:-27px;left:calc(50% - 8px)}
+.flow span{display:block;color:var(--soft);font-size:.9em}
+.flow strong{font-family:var(--serif);font-size:1.35em;color:var(--green);font-weight:600}
+.flow div:last-child strong{color:var(--accent)}
+dialog{position:fixed;inset:0;margin:auto;background:var(--surface);padding:0;border:0;max-width:96vw;max-height:94vh;overscroll-behavior:contain}
+dialog img{width:100%;max-height:none;cursor:zoom-in}
+dialog img.full{width:auto;max-width:none;cursor:zoom-out}
+dialog::backdrop{background:#1119}
+dialog button{position:sticky;top:10px;left:calc(100% - 88px);color:var(--ink);font-size:14px}
+body:has(dialog[open]){overflow:hidden}
+@media print {
+  body{min-width:0;background:#fff;color:#111;font-size:11pt}
+  .head{display:block}header,main,.sheet{width:100%}.brand,#mode,footer,.bar nav,.back,dialog{display:none}
+  .bar,.aside{display:block}.note{width:100%;margin-top:12px}.note:before{display:none}
+  .note:not([open]),.abstract:not([open]){display:none}
+  .map{font-size:10.5pt;grid-template-columns:1fr 2fr 1fr}
+  section,.map,#overview,table{break-inside:avoid}
+  .step,.credit,figcaption{font-size:10pt}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="33" height="33" class="mark" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<path d="M13 5C20 1 28 4 31 10C38 13 39 23 34 28C32 36 21 39 15 35C6 35 1 26 4 19C2 12 7 6 13 5Z"/>
+<path d="M15 14Q21 10 26 16Q30 21 24 26Q18 31 13 24Q9 19 15 14Z"/>
+<path d="M13 5L16 13M31 10L26 16M34 28L25 25M15 35L16 27M4 19L11 20" stroke-width="1.5"/>
+</g>
+<g fill="currentColor"><circle cx="9.8" cy="12.9" r="2.1"/><circle cx="22.7" cy="8.2" r="2.3"/><circle cx="32" cy="19.7" r="2.1"/><circle cx="24.2" cy="31.2" r="2.2"/><circle cx="10.2" cy="26.9" r="2.1"/></g></svg>共读文库</a>
+  <h1>Geneformer · 迁移学习使网络生物学预测成为可能</h1><button id="mode" aria-pressed="false">夜读</button></div>
+  <div class="english" lang="en">Transfer learning enables predictions in network biology</div>
+  <div class="facts"><span>Christina V. Theodoris 等</span><span>Nature</span><span>2023-05-31</span><span><a target="_blank" rel="noopener noreferrer" href="https://www.nature.com/nature/journal-impact">IF 56.1（2025） ↗</a></span><span><a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1038/s41586-023-06139-9">DOI 10.1038/s41586-023-06139-9 ↗</a></span><span><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10949956/pdf/nihms-1971443.pdf">PDF ↗</a></span></div>
+</header>
+<main>
+  <section><h2>研究背景</h2>
+    <div class="aside"><div><p>研究者可以测到一个细胞中数千个基因的表达，却很难为每个基因都测出剂量变化的后果。某个基因在不同组织中反复与哪些基因共同出现，或许能为判断它的作用提供线索。</p><p>Geneformer 把这个问题拆成两步。先给模型大量没有功能标签的表达谱，让它学习细胞里的基因组合，再用少量已有功能证据的基因，教模型识别目标特征。</p></div><details class="note"><summary>同一个基因只有一个表示吗？</summary><p>基因名称对应一个初始向量。经过注意力层以后，它的表示还取决于同一细胞里有哪些其他基因。这样就能比较同一个基因在两种细胞状态下的差别。</p></details></div>
+  </section>
+  <section class="method"><h2>研究方法</h2><p>原始 Geneformer 将一份表达谱转成按相对表达排序的基因序列。模型先补回被遮住的基因，再把权重用于基因分类和心肌细胞状态分析。</p>
+    <div id="overview">
+      <div class="preview"><figure class="active"><a href="#part-1" aria-label="进入第一张图的讲解"><div class="flow"><div><span>按相对表达排序</span><strong>基因 A　基因 B　基因 C</strong></div><div><span>遮住其中一个位置</span><strong>基因 A　？　基因 C</strong></div><div><span>预测基因身份</span><strong>基因 B</strong></div></div></a><figcaption>文库示意图　·　<a target="_blank" rel="noopener noreferrer" href="https://www.nature.com/articles/s41586-023-06139-9/figures/1">原图 1 ↗</a></figcaption></figure></div>
+      <div><a class="step" href="#part-1"><h3><span>图 1</span>把一份表达谱变成预测问题</h3><p>沿着一次排序和遮挡，看约 2,990 万份单细胞转录组怎样提供训练信号。</p></a><a class="step" href="#part-2"><h3><span>图 2</span>用同一架构检验预训练的贡献</h3><p>研究者用学到的表达特征预测哪些转录因子对基因剂量变化敏感。</p></a><a class="step" href="#part-3"><h3><span>图 6</span>从计算筛选走到收缩力测量</h3><p>先用心肌细胞的表达变化筛选候选基因，再看作者用什么读数判断它们的作用。</p></a></div>
+    </div>
+  </section>
+  <section><h2>研究结果</h2><div class="aside"><p>Geneformer 在有限标签的基因剂量敏感性任务中优于文中的同结构随机初始化对照。心肌案例还给出了另一层证据，模型筛出的两个候选在特定心肌微组织中获得了收缩功能读数的支持。两项结果分别检验了迁移学习与候选功能。</p><details class="note"><summary>一个任务上的增益能移到类器官吗？</summary><p>先固定有标签的类器官株和留出的供者，比较原始表达、随机初始化、冻结权重和微调四种方法。如果增益只出现在细胞注释，药敏任务仍需单独判断。还应核对测试细胞是否已进入预训练语料。</p></details></div></section>
+  <section><h2>OFM 的表达编码器应该保留哪些信息？</h2><p>基因排序适合描述一个细胞里哪些基因相对突出。药物反应还可能取决于表达改变的幅度。把这两类信息分开检验，可以帮助选择表达编码器的输入。</p>
+    <table><thead><tr><th>比较内容</th><th>对照条件</th><th>要判断的问题</th></tr></thead><tbody><tr><td>细胞身份</td><td>使用相同基因集，比较排序与表达值</td><td>排序是否足以区分细胞类型</td></tr><tr><td>表达响应</td><td>固定样本和读数，增加表达幅度</td><td>能否识别排序变化很小的状态</td></tr><tr><td>整株功能</td><td>按供者留出，比较冻结权重与微调</td><td>收缩、药敏等实测读数能否更准确地预测</td></tr></tbody></table>
+  </section>
+  <details class="abstract"><summary>中文摘要与作者</summary><p>Geneformer 在约 3000 万份单细胞转录组上预训练，通过注意力权重表征基因网络的层级关系。用少量任务数据微调后，模型在多项染色质和基因网络预测任务中提高了准确率，并从有限的患者数据中筛出心肌病候选靶点。</p>
+    <div class="byline">Christina V. Theodoris · Ling Xiao · Anant Chopra · Mark D. Chaffin · Zeina R. Al Sayed · Matthew C. Hill · Helene Mantineo · Elizabeth M. Brydon · Zexian Zeng · X. Shirley Liu · Patrick T. Ellinor</div><a target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/37258680/#abstract">据作者摘要整理 ↗</a></details>
+</main>
+<footer><a href="mcbo.html">← mCBO</a><a href="index.html">返回文库</a><a href="genecompass.html">GeneCompass →</a></footer>
+<article id="part-1" class="sheet" aria-label="图 1　把一份表达谱变成预测问题">
+        <div class="bar"><a href="#overview" class="back">← 返回总图</a>
+        <h2><span>图 1</span>把一份表达谱变成预测问题</h2><nav><a href="#part-2">下一图 →</a></nav></div>
+        <div class="map">
+          <p class="top">原论文使用 Genecorpus-30M。它覆盖多种人体组织，构建时排除了恶性细胞和永生化细胞系等高突变负荷样本。</p>
+          <p class="left">先按细胞测序深度归一化，再把每个基因的表达与它在语料中的非零中位数比较。普遍高表达的基因因此未必排在最前面。</p>
+          <figure><div class="flow"><div><span>按相对表达排序</span><strong>基因 A　基因 B　基因 C</strong></div><div><span>遮住其中一个位置</span><strong>基因 A　？　基因 C</strong></div><div><span>预测基因身份</span><strong>基因 B</strong></div></div></figure>
+          <p class="right">按调整后的表达从高到低排列基因，随机遮住其中 15%。模型根据其余基因和所在位置，预测缺失的基因身份。</p>
+          <p class="bottom">排序保留了相对次序，也舍弃了部分数量信息。只要顺序不变，同一基因表达幅度的差异就可能在编码时消失。</p>
+        </div>
+        <div class="credit">文库示意图　·　<a target="_blank" rel="noopener noreferrer" href="https://www.nature.com/articles/s41586-023-06139-9/figures/1">原图 1 ↗</a></div></article><article id="part-2" class="sheet" aria-label="图 2　用同一架构检验预训练的贡献">
+        <div class="bar"><a href="#overview" class="back">← 返回总图</a>
+        <h2><span>图 2</span>用同一架构检验预训练的贡献</h2><nav><a href="#part-1">← 上一图</a> <a href="#part-3">下一图 →</a></nav></div>
+        <div class="map">
+          <p class="top">图 2a 的目标是基因分类。微调使用 10,000 份单细胞转录组，监督信号来自已经有剂量敏感性标注的转录因子。</p>
+          <p class="left">五折交叉验证按基因标签划分，每一折用一部分已标注基因训练，再对留出的基因评分。细胞数量和独立标签数量分开计算。</p>
+          <figure><div class="flow"><div><span>训练材料</span><strong>10,000 份细胞表达谱</strong></div><div><span>相同结构与基因标签</span><strong>随机初始化　／　预训练</strong></div><div><span>留出基因的分类</span><strong>预训练后 AUROC 0.91</strong></div></div></figure>
+          <p class="right">对照包括使用计数或排序特征的传统分类器，以及结构相同、从随机权重开始训练的模型。后一个对照直接检验预训练的贡献。</p>
+          <p class="bottom">微调后的模型在该任务上取得 0.91 的 AUROC。图 2b 还固定微调数据量，比较预训练语料规模和多样性变化带来的差异。</p>
+        </div>
+        <div class="credit">文库示意图　·　<a target="_blank" rel="noopener noreferrer" href="https://www.nature.com/articles/s41586-023-06139-9/figures/2">原图 2 ↗</a></div></article><article id="part-3" class="sheet" aria-label="图 6　从计算筛选走到收缩力测量">
+        <div class="bar"><a href="#overview" class="back">← 返回总图</a>
+        <h2><span>图 6</span>从计算筛选走到收缩力测量</h2><nav><a href="#part-2">← 上一图</a></nav></div>
+        <div class="map">
+          <p class="top">研究者先用正常与心肌病样本微调模型，为不同心肌细胞状态建立参照。图 6a 描述了选择候选基因的逻辑。</p>
+          <p class="left">在模型输入中去掉某个基因，重新计算细胞表示。若新的表示更接近非衰竭心肌细胞，这个基因便值得进一步考察。</p>
+          <figure><div class="flow"><div><span>心肌细胞状态</span><strong>非衰竭　／　心肌病</strong></div><div><span>计算筛选</span><strong>表达状态向参照移动</strong></div><div><span>微组织功能检验</span><strong>测量收缩应力</strong></div></div></figure>
+          <p class="right">把这种移动与随机改变基因得到的分布比较，可以优先选择方向明确、幅度较大的候选。这里的读数仍是表征空间中的距离。</p>
+          <p class="bottom">研究者进一步在带 TTN 截短变异的心肌微组织中检验了 GSN 和 PLN。分别干预这两个候选后，实测收缩应力得到改善。</p>
+        </div>
+        <div class="credit">文库示意图　·　<a target="_blank" rel="noopener noreferrer" href="https://www.nature.com/articles/s41586-023-06139-9/figures/6">原图 6 ↗</a></div></article>
+<dialog aria-label="查看论文原图"><button autofocus>关闭 ×</button><img alt=""></dialog>
+<script>
+const theme=document.querySelector('#mode'), modal=document.querySelector('dialog'), photo=modal.querySelector('img');
+function syncTheme(){
+ const dark=document.documentElement.dataset.theme==='dark';
+ theme.textContent=dark?'日间':'夜读';theme.setAttribute('aria-pressed',String(dark));
+}
+syncTheme();
+const preview=document.querySelector('.preview');
+const steps=[...document.querySelectorAll('.step')];
+// Reuse the detail page's credited figure. Only the selected guide points at it.
+for(const [i,step] of steps.entries()){
+ if(i){
+  const part=document.querySelector(step.hash);
+  const fig=document.createElement('figure'),a=document.createElement('a'),c=document.createElement('figcaption');
+  a.href=step.hash;a.setAttribute('aria-label',step.querySelector('h3').textContent);
+  a.append(part.querySelector('img,.flow').cloneNode(true));
+  c.append(...[...part.querySelector('.credit').childNodes].map(n=>n.cloneNode(true)));
+  fig.append(a,c);preview.append(fig)
+ }
+ function select(){
+  steps.forEach((s,j)=>{
+   s.classList.toggle('selected',j===i);
+   preview.children[j].classList.toggle('active',j===i);
+  });
+ }
+ if(!i)step.classList.add('selected');
+ step.addEventListener('pointerenter',select);
+ step.addEventListener('focus',select);
+}
+theme.onclick=()=>{
+ const mode=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ document.documentElement.dataset.theme=mode;syncTheme();
+ try{localStorage.setItem('organoid_theme',mode)}catch{}
+};
+for(const b of document.querySelectorAll('.zoom')){
+ b.onclick=()=>{
+  const pic=b.querySelector('img');
+  photo.alt=pic.alt;photo.src=pic.src;photo.className='';
+  modal.showModal();modal.scrollTo(0,0)
+ };
+}
+modal.querySelector('button').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+photo.onclick=()=>photo.classList.toggle('full');
+window.addEventListener('keydown',e=>{
+ if(modal.open||e.altKey||e.metaKey||e.ctrlKey)return;
+ const sheet=document.querySelector('.sheet:target');
+ if(!sheet)return;
+ const n=Number(sheet.id.slice(-1));
+ if(e.key==='Escape')location.hash='overview';
+ if(e.key==='ArrowRight'&&n<3)location.hash='part-'+(n+1);
+ if(e.key==='ArrowLeft'&&n>1)location.hash='part-'+(n-1);
+});
+function navigate(){
+ if(modal.open)modal.close();
+ const sheet=document.querySelector('.sheet:target');
+ if(sheet){scrollTo(0,0);document.title=sheet.getAttribute('aria-label')+' · 共读文库'}
+ else{document.title=document.querySelector('h1').textContent+' · 共读文库'}
+}
+window.addEventListener('hashchange',navigate);navigate();
+</script></body></html>

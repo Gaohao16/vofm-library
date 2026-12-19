@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>DILITracer · 利用肝类器官明场图像开发药物性肝损伤分级预测模型 · 共读文库</title>
+<script>
+try {if (localStorage.getItem('organoid_theme') === 'dark') document.documentElement.dataset.theme='dark'} catch {}
+</script>
+<style>
+:root{--bg:#fbfaf6;--surface:#fffefa;--ink:#25241f;--soft:#5c5951;--line:#e5e0d6;--paper:#efe8dc;--accent:#a5492b;--terra:#c66542;--green:#17635e;--blue:#2559a7;--sky:#b9cfef;--note:#f1f6fe;--serif:Georgia,'Noto Serif CJK SC','Source Han Serif SC','Songti SC','STZhongsong','STSong','SimSun',serif;--sans:Inter,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}
+[data-theme=dark]{--bg:#171513;--surface:#201d1a;--ink:#ede8e0;--soft:#bdb5aa;--line:#3b342e;--paper:#2c2621;--accent:#ed9877;--terra:#de8263;--green:#93d9c8;--blue:#a3c8ff;--sky:#476083;--note:#1b2839}
+*{box-sizing:border-box}
+body{margin:0;min-width:980px;background:var(--bg);color:var(--ink);font:clamp(16px,1.2vw,18px)/1.9 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+a:hover{text-decoration-color:currentColor}
+button,summary{font:inherit;color:inherit;cursor:pointer}
+button{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:5px 13px}
+button:hover{border-color:var(--terra)}
+:focus-visible{outline:2px solid var(--terra);outline-offset:4px}
+p,figure,h1,h2,h3{margin:0}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.46;text-wrap:balance}
+h1{font-size:clamp(25px,2.1vw,35px);text-align:center}
+h2{font-size:clamp(22px,1.6vw,25px);margin-bottom:16px}
+header,main,footer{width:min(calc(100% - 98px),1480px);margin:auto}
+.head,.bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:18px 0 12px;gap:24px}
+.head{grid-template-columns:121px 1fr 121px;padding-top:26px}
+.brand{display:flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none;font-size:15px}
+.mark{color:var(--terra)}
+.brand:hover{color:var(--accent)}
+#mode{justify-self:end;font-size:14px;min-width:74px}
+.english{text-align:center;font:19px/1.55 Georgia,serif;color:var(--soft);text-wrap:balance;padding:2px 5% 18px}
+.facts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 28px;border-block:1px solid var(--line);padding:12px 0;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+section{padding:26px 0 28px}section+section{border-top:1px solid var(--line)}
+section p+p{margin-top:11px}
+.aside{display:grid;grid-template-columns:minmax(0,1fr) clamp(209px,18vw,260px);gap:clamp(32px,3.6vw,62px);align-items:start}
+.note{position:relative;color:var(--blue);border:1px solid var(--sky);border-radius:6px;margin-top:3px;font-size:15px;line-height:1.72}
+.note::before{content:"";position:absolute;background:var(--sky);top:17px;right:calc(100% + 7px);width:clamp(17px,2.2vw,39px);height:1px}
+.note[open],.note:hover{background:var(--note)}
+.note p{padding:4px 13px 12px;color:var(--ink)}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 11px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:7px;height:7px;flex:none;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg);margin-right:2px}
+[open]>summary:after{transform:translateY(2px) rotate(225deg)}
+.method{border-top:2px solid var(--terra)}
+#overview{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);align-items:center;gap:clamp(55px,5.4vw,98px);margin-top:23px;scroll-margin-top:14px}
+#overview figure{min-width:0}
+#overview .preview{display:grid;align-items:center}
+#overview .preview figure{grid-area:1/1;visibility:hidden}
+#overview .preview figure.active{visibility:visible}
+#overview figure>a{display:block;text-decoration:none}
+img{display:block;width:100%;object-fit:contain;max-height:clamp(454px,37vw,605px);background:white}
+.credit,figcaption{font-size:13px;color:var(--soft);line-height:1.65;margin-top:12px;text-align:center}
+.step{display:block;position:relative;color:inherit;text-decoration:none;padding:18px 4px 19px 0}
+.step+.step{border-top:1px solid var(--line)}
+.step h3{font-weight:600;font-size:1.08em;line-height:1.6;margin-bottom:7px}
+.step h3 span,.bar h2 span{color:var(--accent);font-weight:600;margin-right:.9em;white-space:nowrap}
+.step:before,.left:after,.right:before{content:"";width:clamp(24px,3.4vw,72px);height:1px;background:var(--accent);position:absolute;top:calc(18px + .88em);right:calc(100% + 13px)}
+.step:after,.left:before,.right:after{content:"";position:absolute;width:8px;height:8px;right:calc(100% + 13px);top:calc(14px + .88em);border-right:1.5px solid var(--accent);border-top:1.5px solid var(--accent);transform:rotate(45deg)}
+.step:hover h3{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+.step:not(.selected):before,.step:not(.selected):after{display:none}
+.step h3:after{content:"›";margin-left:.6em;color:var(--terra);font-weight:400}
+table{width:100%;border:1px solid var(--line);border-radius:9px;border-spacing:0;overflow:hidden;background:var(--surface);font-size:.92em;margin-top:19px;text-align:left}
+th{font-weight:600;background:var(--paper);color:var(--soft)}
+td,th{padding:10px 14px;line-height:1.75}td{border-top:1px solid var(--line)}td:first-child{color:var(--green);font-weight:600;white-space:nowrap}
+.abstract{border-block:1px solid var(--line);padding:12px 0 16px}
+.abstract summary{width:fit-content;padding-left:0;color:var(--accent);font-weight:600}
+.abstract p{margin:10px 0}
+.byline{font-size:14px;color:var(--soft);line-height:1.85}
+footer{padding:20px 0 40px;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+footer a,nav a,.bar>a{text-decoration:none}
+footer a:hover,nav a:hover,.bar>a:hover{text-decoration:underline}
+.sheet{display:none;margin:auto;width:min(calc(100% - 68px),1760px)}
+body:has(.sheet:target)>:is(header,main,footer){display:none}
+.sheet:target{display:block}
+.bar{grid-template-columns:180px 1fr 180px;border-bottom:1px solid var(--line);font-size:15px}
+.bar h2{text-align:center;font-size:22px;margin:0}.bar nav{display:flex;gap:16px;justify-content:end}
+.map{display:grid;grid-template-columns:1fr minmax(0,2.56fr) 1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:36px clamp(37px,3.6vw,70px);align-items:center;padding:18px 0;font-size:clamp(15px,1.12vw,18px);line-height:1.82}
+.map p{position:relative;text-wrap:pretty}
+.top,.bottom{grid-column:2}.top{grid-row:1}.bottom{grid-row:3}
+.map figure{grid-column:2;grid-row:2;min-width:0}
+.left{grid-column:1;grid-row:2}.right{grid-column:3;grid-row:2}
+.left:after,.left:before,.right:after,.right:before{top:50%;width:calc(clamp(37px,3.6vw,70px) - 14px);right:auto;left:calc(100% + 5px)}
+.right:before,.right:after{left:auto;right:calc(100% + 6px)}
+.left:before,.right:after{width:8px;top:calc(50% - 4px)}
+.left:before{transform:rotate(225deg)}
+.top:after,.bottom:before{content:"";position:absolute;left:50%;height:24px;width:1px;background:var(--accent);bottom:-31px}
+.bottom:before{top:-31px}
+.top:before,.bottom:after{content:"";position:absolute;left:calc(50% - 4px);bottom:-15px;border-top:1.5px solid var(--accent);border-left:1.5px solid var(--accent);width:8px;height:8px;transform:rotate(45deg)}
+.bottom:after{bottom:auto;top:-15px;transform:rotate(225deg)}
+.map img{max-height:clamp(410px,calc(100vh - 357px),830px)}
+.zoom{display:block;border:none;padding:0;cursor:zoom-in;width:100%;background:transparent}
+.sheet .credit{padding:14px 0 24px;border-top:1px solid var(--line);margin:0}
+.flow{padding:20px 8%;background:var(--surface);border:1px solid var(--line);text-align:center}
+.flow div{padding:14px 5px;position:relative;line-height:1.7}
+.flow div+div{margin-top:26px}
+.flow div+div:before{content:"↓";display:block;font:24px Georgia;color:var(--terra);position:absolute;top:-27px;left:calc(50% - 8px)}
+.flow span{display:block;color:var(--soft);font-size:.9em}
+.flow strong{font-family:var(--serif);font-size:1.35em;color:var(--green);font-weight:600}
+.flow div:last-child strong{color:var(--accent)}
+dialog{position:fixed;inset:0;margin:auto;background:var(--surface);padding:0;border:0;max-width:96vw;max-height:94vh;overscroll-behavior:contain}
+dialog img{width:100%;max-height:none;cursor:zoom-in}
+dialog img.full{width:auto;max-width:none;cursor:zoom-out}
+dialog::backdrop{background:#1119}
+dialog button{position:sticky;top:10px;left:calc(100% - 88px);color:var(--ink);font-size:14px}
+body:has(dialog[open]){overflow:hidden}
+@media print {
+  body{min-width:0;background:#fff;color:#111;font-size:11pt}
+  .head{display:block}header,main,.sheet{width:100%}.brand,#mode,footer,.bar nav,.back,dialog{display:none}
+  .bar,.aside{display:block}.note{width:100%;margin-top:12px}.note:before{display:none}
+  .note:not([open]),.abstract:not([open]){display:none}
+  .map{font-size:10.5pt;grid-template-columns:1fr 2fr 1fr}
+  section,.map,#overview,table{break-inside:avoid}
+  .step,.credit,figcaption{font-size:10pt}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="33" height="33" class="mark" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<path d="M13 5C20 1 28 4 31 10C38 13 39 23 34 28C32 36 21 39 15 35C6 35 1 26 4 19C2 12 7 6 13 5Z"/>
+<path d="M15 14Q21 10 26 16Q30 21 24 26Q18 31 13 24Q9 19 15 14Z"/>
+<path d="M13 5L16 13M31 10L26 16M34 28L25 25M15 35L16 27M4 19L11 20" stroke-width="1.5"/>
+</g>
+<g fill="currentColor"><circle cx="9.8" cy="12.9" r="2.1"/><circle cx="22.7" cy="8.2" r="2.3"/><circle cx="32" cy="19.7" r="2.1"/><circle cx="24.2" cy="31.2" r="2.2"/><circle cx="10.2" cy="26.9" r="2.1"/></g></svg>共读文库</a>
+  <h1>DILITracer · 利用肝类器官明场图像开发药物性肝损伤分级预测模型</h1><button id="mode" aria-pressed="false">夜读</button></div>
+  <div class="english" lang="en">Development of an AI model for DILI-level prediction using liver organoid brightfield images</div>
+  <div class="facts"><span>Shiyi Tan 等</span><span>Communications Biology</span><span>2025-06-07</span><span><a target="_blank" rel="noopener noreferrer" href="https://www.nature.com/commsbio/journal-impact">IF 5.8（2025） ↗</a></span><span><a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1038/s42003-025-08205-6">DOI 10.1038/s42003-025-08205-6 ↗</a></span><span><a target="_blank" rel="noopener noreferrer" href="https://www.nature.com/articles/s42003-025-08205-6.pdf">PDF ↗</a></span></div>
+</header>
+<main>
+  <section><h2>研究背景</h2>
+    <div class="aside"><div><p>两株肝类器官在同一天看起来都偏小，一株可能一直很小，另一株却在给药后逐渐收缩。再换一个焦面，同一株类器官的轮廓和内部纹理也会变化。</p><p>Tan 等把同一份样本在不同日期、不同焦面的明场图像组合起来，检验这些形态信息能否用于识别药物性肝损伤（DILI）风险等级。</p></div><details class="note"><summary>图像里的风险标签从哪来？</summary><p>研究使用 DILIrank 已有的药物风险分类。模型读入的是暴露后的类器官影像，目标是所用药物所属的风险组。给定一张图估计某位患者发生肝损伤的概率，需要另一类临床标签。</p></details></div>
+  </section>
+  <section class="method"><h2>研究方法</h2><p>DILITracer 用在 70 万张细胞图像上预训练的 BEiT-V2 提取单张图像特征，再按焦面和时间依次汇总，输出三类风险评分。研究者缩短观察时间或合并焦面，比较两种改动对分类的影响。</p>
+    <div id="overview">
+      <div class="preview"><figure class="active"><a href="#part-1" aria-label="进入第一张图的讲解"><img src="assets/figures/liver-dili-1.png" alt="把多张照片还原为一份样本" loading="eager"></a><figcaption><a target="_blank" rel="noopener noreferrer" href="https://www.nature.com/articles/s42003-025-08205-6/figures/1">原图 1 ↗</a>　·　Shiyi Tan 等，2025　·　<a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a></figcaption></figure></div>
+      <div><a class="step" href="#part-1"><h3><span>图 1</span>把多张照片还原为一份样本</h3><p>从图 1a 的采集顺序看起，先沿同一天的焦面汇总，再沿时间汇总。</p></a><a class="step" href="#part-2"><h3><span>图 4</span>在两个体外模型上比较分类</h3><p>从混淆矩阵找出误判集中在哪些等级，再看总体准确率。</p></a><a class="step" href="#part-3"><h3><span>图 5</span>缩短观察时间或合并焦面</h3><p>比较完整模型与两个删减版本，看模型从多日观察和不同焦面中分别获得了哪些信息。</p></a></div>
+    </div>
+  </section>
+  <section><h2>研究结果</h2><div class="aside"><p>在这组影像上，保留全部焦面和四天观察记录时分类表现最好。把观察时间缩短到前两天，准确率的下降幅度更大。这里检验的是已知药物风险等级的分类，按未见化合物留出的预测表现仍待核实。</p><details class="note"><summary>能排除模型记住某种药的形态吗？</summary><p>复核时先把每份样本的全部焦面和日期归在一起，再按化合物分组留出。若只在样本随机划分时表现好，结论应限定在已覆盖的化合物。不同批次和不同供者可以另行留出。</p></details></div></section>
+  <section><h2>OFM 需要怎样的毒性标签？</h2><p>把同一份样本的多日影像与它自己的功能读数联系起来，同时保留药物层面的风险类别。这样可以把“样本发生了什么变化”和“药物属于哪类风险”分开检验。</p>
+    <table><thead><tr><th>比较内容</th><th>对照条件</th><th>要判断的问题</th></tr></thead><tbody><tr><td>影像变化</td><td>同一样本的早期与后期图像</td><td>时间序列相对单日图像的增益</td></tr><tr><td>样本损伤</td><td>同一批次的影像与实测功能</td><td>形态特征能否预测功能变化</td></tr><tr><td>化合物风险</td><td>同一药物的记录整组留出</td><td>模型能否识别未见药物的风险等级</td></tr></tbody></table>
+  </section>
+  <details class="abstract"><summary>中文摘要与作者</summary><p>DILITracer 从人肝类器官不同时间和成像深度的明场图像中提取形态变化，预测化合物的药物性肝损伤风险等级。研究选取 FDA DILIrank 中的 30 种化合物进行三分类，报告的总体准确率为 82.34%。</p>
+    <div class="byline">Shiyi Tan · Yan Ding · Wei Wang · Jianhua Rao · Feng Cheng · Qiuyin Zhang · Tingting Xu · Tianmu Hu · Qinyi Hu · Ziliang Ye · Xiaopeng Yan · Xiaowei Wang · Mingyue Li · Peng Xie · Zaozao Chen · Geyu Liang · Yuepu Pu · Juan Zhang · Zhongze Gu</div><a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1038/s42003-025-08205-6">据作者摘要整理 ↗</a></details>
+</main>
+<footer><a href="nicheformer.html">← Nicheformer</a><a href="index.html">返回文库</a><a href="zero-shot.html">零样本评测 →</a></footer>
+<article id="part-1" class="sheet" aria-label="图 1　把多张照片还原为一份样本">
+        <div class="bar"><a href="#overview" class="back">← 返回总图</a>
+        <h2><span>图 1</span>把多张照片还原为一份样本</h2><nav><a href="#part-2">下一图 →</a></nav></div>
+        <div class="map">
+          <p class="top">研究使用 30 种具有已知 DILI 风险分级的化合物。肝类器官平台提供 158 份样本，HepG2 球体平台提供 478 份样本。</p>
+          <p class="left">每份样本覆盖第 0–3 天。每天沿深度方向采集 12–20 张图像，不同焦面的照片记录同一视野的不同层次。</p>
+          <figure><button class="zoom" aria-label="放大图 1　把多张照片还原为一份样本"><img src="assets/figures/liver-dili-1.png" alt="图 1　把多张照片还原为一份样本" loading="lazy"></button></figure>
+          <p class="right">图像编码器先提取每个焦面的特征。空间编码器汇集同一天的多层信息，时间编码器再整合连续四天的变化。</p>
+          <p class="bottom">分类层输出 vNo、vLess 和 vMost 三个关注等级。样本数量、图像数量和药物种数是三个不同的统计单位。</p>
+        </div>
+        <div class="credit"><a target="_blank" rel="noopener noreferrer" href="https://www.nature.com/articles/s42003-025-08205-6/figures/1">原图 1 ↗</a>　·　Shiyi Tan 等，2025　·　<a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a></div></article><article id="part-2" class="sheet" aria-label="图 4　在两个体外模型上比较分类">
+        <div class="bar"><a href="#overview" class="back">← 返回总图</a>
+        <h2><span>图 4</span>在两个体外模型上比较分类</h2><nav><a href="#part-1">← 上一图</a> <a href="#part-3">下一图 →</a></nav></div>
+        <div class="map">
+          <p class="top">图 4a、b 分别展示肝类器官与 HepG2 球体的分类。主对角线对应分对的记录，其余位置反映哪些等级容易混淆。</p>
+          <p class="left">肝类器官影像模型的平均准确率为 82.34%，HepG2 球体影像模型为 77.41%。两个平台的样本规模和成像条件也有差别。</p>
+          <figure><button class="zoom" aria-label="放大图 4　在两个体外模型上比较分类"><img src="assets/figures/liver-dili-4.png" alt="图 4　在两个体外模型上比较分类" loading="lazy"></button></figure>
+          <p class="right">在肝类器官组，实际属于 vNo 的记录中有 90.16% 得到正确识别。这个比例的分母只包含 vNo 组。</p>
+          <p class="bottom">论文报告随机五折交叉验证。仅凭这一描述尚无法确认同一种药物的全部记录是否始终放在同一折，判断新药外推能力还需要逐折名单。</p>
+        </div>
+        <div class="credit"><a target="_blank" rel="noopener noreferrer" href="https://www.nature.com/articles/s42003-025-08205-6/figures/4">原图 4 ↗</a>　·　Shiyi Tan 等，2025　·　<a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a></div></article><article id="part-3" class="sheet" aria-label="图 5　缩短观察时间或合并焦面">
+        <div class="bar"><a href="#overview" class="back">← 返回总图</a>
+        <h2><span>图 5</span>缩短观察时间或合并焦面</h2><nav><a href="#part-2">← 上一图</a></nav></div>
+        <div class="map">
+          <p class="top">图 5a、b 描述细胞标志和代谢酶表达。要判断模型是否利用了连续影像，关键证据来自图 5c、d 和表 2 的消融比较。</p>
+          <p class="left">研究者将多个焦面预先融合为一张图，并移除空间编码层。准确率由 82.34% 降至 76.10%，相差 6.24 个百分点。</p>
+          <figure><button class="zoom" aria-label="放大图 5　缩短观察时间或合并焦面"><img src="assets/figures/liver-dili-5.png" alt="图 5　缩短观察时间或合并焦面" loading="lazy"></button></figure>
+          <p class="right">把第 0–3 天的影像缩短为第 0–1 天后，准确率降至 70.25%，相差 12.09 个百分点。这一步也改变了模型能看到的暴露时长。</p>
+          <p class="bottom">图 5e、f 展示模型对不同区域和时段分配的注意力。它们适合用来定位值得回看的图像，具体损伤过程仍需与独立功能读数比较。</p>
+        </div>
+        <div class="credit"><a target="_blank" rel="noopener noreferrer" href="https://www.nature.com/articles/s42003-025-08205-6/figures/5">原图 5 ↗</a>　·　Shiyi Tan 等，2025　·　<a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a></div></article>
+<dialog aria-label="查看论文原图"><button autofocus>关闭 ×</button><img alt=""></dialog>
+<script>
+const theme=document.querySelector('#mode'), modal=document.querySelector('dialog'), photo=modal.querySelector('img');
+function syncTheme(){
+ const dark=document.documentElement.dataset.theme==='dark';
+ theme.textContent=dark?'日间':'夜读';theme.setAttribute('aria-pressed',String(dark));
+}
+syncTheme();
+const preview=document.querySelector('.preview');
+const steps=[...document.querySelectorAll('.step')];
+// Reuse the detail page's credited figure. Only the selected guide points at it.
+for(const [i,step] of steps.entries()){
+ if(i){
+  const part=document.querySelector(step.hash);
+  const fig=document.createElement('figure'),a=document.createElement('a'),c=document.createElement('figcaption');
+  a.href=step.hash;a.setAttribute('aria-label',step.querySelector('h3').textContent);
+  a.append(part.querySelector('img,.flow').cloneNode(true));
+  c.append(...[...part.querySelector('.credit').childNodes].map(n=>n.cloneNode(true)));
+  fig.append(a,c);preview.append(fig)
+ }
+ function select(){
+  steps.forEach((s,j)=>{
+   s.classList.toggle('selected',j===i);
+   preview.children[j].classList.toggle('active',j===i);
+  });
+ }
+ if(!i)step.classList.add('selected');
+ step.addEventListener('pointerenter',select);
+ step.addEventListener('focus',select);
+}
+theme.onclick=()=>{
+ const mode=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ document.documentElement.dataset.theme=mode;syncTheme();
+ try{localStorage.setItem('organoid_theme',mode)}catch{}
+};
+for(const b of document.querySelectorAll('.zoom')){
+ b.onclick=()=>{
+  const pic=b.querySelector('img');
+  photo.alt=pic.alt;photo.src=pic.src;photo.className='';
+  modal.showModal();modal.scrollTo(0,0)
+ };
+}
+modal.querySelector('button').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+photo.onclick=()=>photo.classList.toggle('full');
+window.addEventListener('keydown',e=>{
+ if(modal.open||e.altKey||e.metaKey||e.ctrlKey)return;
+ const sheet=document.querySelector('.sheet:target');
+ if(!sheet)return;
+ const n=Number(sheet.id.slice(-1));
+ if(e.key==='Escape')location.hash='overview';
+ if(e.key==='ArrowRight'&&n<3)location.hash='part-'+(n+1);
+ if(e.key==='ArrowLeft'&&n>1)location.hash='part-'+(n-1);
+});
+function navigate(){
+ if(modal.open)modal.close();
+ const sheet=document.querySelector('.sheet:target');
+ if(sheet){scrollTo(0,0);document.title=sheet.getAttribute('aria-label')+' · 共读文库'}
+ else{document.title=document.querySelector('h1').textContent+' · 共读文库'}
+}
+window.addEventListener('hashchange',navigate);navigate();
+</script></body></html>
